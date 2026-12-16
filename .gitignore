@@ -1,0 +1,6 @@
+# Safety: never upload signing keys or passwords
+*.jks
+*.keystore
+*.properties
+keys/
+.env
