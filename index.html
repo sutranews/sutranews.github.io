@@ -1416,7 +1416,7 @@ const safeU=u=>/^https:\/\/[^\s"'<>`]+$/i.test(String(u||''))?esc(u):'#';
 const art=(s,w,h,sw)=>`<svg width="${w}" height="${h}" viewBox="0 0 300 160" fill="none" stroke="${s.t.line}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.art}</svg>`;
 const LK={up:['▲','var(--up)','var(--upbg)','Tailwind.'],down:['▼','var(--dn)','var(--dnbg)','Headwind.'],mix:['◆','var(--mx)','var(--mxbg)','Crosswind.']};
 const mark=d=>d==='up'?'▲ ':d==='down'?'▼ ':'◆ ';
-const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-18T19:20:06+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
+const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-18T19:22:46+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),PD=s=>(s.published||s.added).slice(0,10);
  
 const O=RAW.filter(s=>PD(s)<=TODAY).map(s=>({...s,i:-1,t:s.theme}));
@@ -1894,6 +1894,8 @@ const MON0=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 $('date').textContent='News of '+fmtD(TODAY);
 let filter=null,vibe=null,cur=0,seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem('sutra-seen2')||'[]'))}catch(e){}
+const SEEN0=new Set(seen); 
+const isNew=s=>s.fresh&&!SEEN0.has(s.id);
 const saveSeen=()=>{try{localStorage.setItem('sutra-seen2',JSON.stringify([...seen]))}catch(e){}};
 
 /* sentiment: each story is Positive, Negative or Mixed from its stocks (any number; none = Mixed) */
@@ -1949,7 +1951,7 @@ const STK={};S.forEach(s=>s.stocks.forEach(k=>{(STK[k.name]=STK[k.name]||{name:k
 const stocks=Object.values(STK).filter(x=>x.items.some(it=>it.k.mat)).sort((a,b)=>b.items.length-a.items.length);
 
 function visible(){return O.filter(s=>(!filter||SEC[filter].ids.includes(s.id))&&(!vibe||s.vb===vibe))}
-const mini=(s,v)=>`<button class="mini" data-o="${s.i}" style="background:${s.t.bg};color:${s.t.fg}"><span class="art" style="background:${s.t.panel}">${art(s,92,50,5)}</span><span><small>${v?'<i class="vemo">'+VB[s.vb].em+' '+VB[s.vb].name+'</i>'+' · ':''}${esc(s.tag)}${s.fresh?' · New':''}${s.published?'<span class="wh">'+esc(when(s.published))+'</span>':''}</small><strong style="font-family:${s.t.font};font-weight:${s.t.fw}">${esc(s.title)}</strong></span></button>`;
+const mini=(s,v)=>`<button class="mini" data-o="${s.i}" style="background:${s.t.bg};color:${s.t.fg}"><span class="art" style="background:${s.t.panel}">${art(s,92,50,5)}</span><span><small>${v?'<i class="vemo">'+VB[s.vb].em+' '+VB[s.vb].name+'</i>'+' · ':''}${esc(s.tag)}${isNew(s)?' · New':''}${s.published?'<span class="wh">'+esc(when(s.published))+'</span>':''}</small><strong style="font-family:${s.t.font};font-weight:${s.t.fw}">${esc(s.title)}</strong></span></button>`;
 
 function render(){
   const VD={pos:'up',neg:'down',mix:'mix'},sl=secs.filter(x=>(!vibe||x.d===VD[vibe])&&O.some(s=>x.ids.includes(s.id)&&s.stocks.some(k=>k.mat)));let out='';sl.forEach((x,j)=>{const op=filter===x.name;out+=`<button class="sec${op?' on':''}" data-s="${secs.indexOf(x)}" aria-expanded="${op}" style="background:${LK[x.d][2]}"><b>${esc(x.name)}</b><span style="color:${LK[x.d][1]}">${x.d==='up'?'▲ Upbeat':x.d==='down'?'▼ Downbeat':'◆ Balanced'}</span><i class="sx" aria-hidden="true">${op?'Close':'Stocks'}</i></button>`;const fo=sl.findIndex(z=>z.name===filter);if(fo>=0&&(j===(fo|1)||(j===sl.length-1&&(fo|1)>=sl.length)))out+=secStk(SEC[filter])});$('secs').innerHTML=out||'<p class="note">No sector in this group.</p>';$('secd').textContent=ODAYS.length>1?fmtD(ODAYS[0])+' and '+fmtD(ODAYS.at(-1)):fmtD(ODAYS[0]||TODAY);
@@ -2270,7 +2272,7 @@ function slideHTML(s){const t=s.t;return `<div class="slide" style="background:$
 ${fxHTML(s)}
 ${sceneHTML(s)}
 <div class="news" style="background:${alpha(t.bg,.82)};box-shadow:0 0 0 1px ${t.chip}">
-<span class="tag">${esc(s.tag)}${isGov(s)?' · <span class="gbdg" style="background:'+t.chip+'">Government</span>':''}${fileBdg(s,t)}${s.fresh?' · <span style="padding:2px 8px;border-radius:999px;background:'+t.chip+'">New</span>':''}<span class="fbw" data-fi="${s.i}">${fbdg(s)}</span></span>
+<span class="tag">${esc(s.tag)}${isGov(s)?' · <span class="gbdg" style="background:'+t.chip+'">Government</span>':''}${fileBdg(s,t)}${isNew(s)?' · <span style="padding:2px 8px;border-radius:999px;background:'+t.chip+'">New</span>':''}<span class="fbw" data-fi="${s.i}">${fbdg(s)}</span></span>
 <h3 class="sth">${esc(s.title)}</h3>
 ${s.published?`<time class="when" datetime="${esc(s.published)}">${esc(when(s.published))}</time>`:''}
 <p>${jargon(s.summary)}</p>
