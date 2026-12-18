@@ -1207,6 +1207,63 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 .pload i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:pspin .8s linear infinite}
 .pload button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
 @keyframes pspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pload i{animation:none}}
+
+ 
+.snc{position:fixed;inset:0;z-index:84;display:grid;place-items:center;padding:16px;background:rgba(8,9,11,.62);opacity:0;pointer-events:none;transition:opacity .26s ease}
+.snc.open{opacity:1;pointer-events:auto}
+.sncc{position:relative;width:min(400px,100%);height:min(680px,calc(100dvh - 32px));background:#121316;color:#ECEAE4;border:1px solid #2A2D33;border-radius:24px;overflow:clip;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(24px) scale(.94);opacity:0;transition:transform .42s cubic-bezier(.2,.85,.25,1),opacity .22s ease;outline:none}
+.snc.open .sncc{transform:none;opacity:1}
+.snctr{display:flex;width:200%;height:100%;transition:transform .38s cubic-bezier(.2,.85,.25,1)}
+.snctr.snc2{transform:translateX(-50%)}
+.sncp{width:50%;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 0;display:flex;flex-direction:column}
+.sncp::-webkit-scrollbar{width:0}
+.snck{display:flex;padding-right:44px;align-items:center;gap:8px;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2894A}
+.snck i{width:7px;height:7px;border-radius:50%;background:#F2894A;box-shadow:0 0 0 0 rgba(242,137,74,.6);animation:sncp 2s infinite}
+@keyframes sncp{70%{box-shadow:0 0 0 8px rgba(242,137,74,0)}100%{box-shadow:0 0 0 0 rgba(242,137,74,0)}}
+.sncx{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:inherit;font:600 15px/1 system-ui,sans-serif;cursor:pointer;z-index:2;transition:transform .15s}
+.sncx:active,.sncb:active,.sncr:active,.sncrow:active{transform:scale(.96)}
+.sncp h2{margin:12px 40px 6px 0;font:600 25px/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+.sncw{margin:0 0 16px;font:400 13px/1.4 system-ui,sans-serif;color:#A9ACB2}
+.sncn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sncn div{background:#1C1E22;border:1px solid #2A2D33;border-radius:14px;padding:11px 10px}
+.sncn b{display:block;font:700 24px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sncn span{display:block;margin-top:5px;font:500 11.5px/1.25 system-ui,sans-serif;color:#A9ACB2}
+.snch3{margin:4px 0 8px;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A8D93}
+.snct{background:#1C1E22;border:1px solid #2A2D33;border-radius:14px;padding:12px;margin-bottom:14px}
+.snct p{margin:0 0 9px;font:500 14px/1.35 system-ui,sans-serif}
+.snct p b{font-weight:700}
+.sncbar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.sncbar i{display:block;height:100%;transform-origin:left;animation:sncg .7s cubic-bezier(.2,.85,.25,1) both}
+@keyframes sncg{from{transform:scaleX(0)}}
+.sncleg{display:flex;gap:12px;margin-top:7px;font:500 11.5px/1 system-ui,sans-serif;color:#A9ACB2}
+.sncsec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sncsec>span{padding:6px 10px;border-radius:999px;background:#1C1E22;border:1px solid #2A2D33;font:600 12.5px/1 system-ui,sans-serif}
+.snc .sU{color:#2DBE6C}.snc .sD{color:#E5484D}.snc .sM{color:#E8B500}
+.sncr{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;padding:10px 0;border-top:1px solid #24262B;cursor:pointer;font:inherit;transition:transform .15s,opacity .2s}
+.sncr:hover{opacity:.85}
+.sncr .tm{flex:none;width:58px;font:600 11.5px/1.35 system-ui,sans-serif;color:#8A8D93;padding-top:2px}
+.sncr .tx{flex:1;min-width:0}
+.sncr .tx b{display:block;font:600 14.5px/1.3 system-ui,sans-serif}
+.sncr .tx small{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font:500 11.5px/1.2 system-ui,sans-serif;color:#A9ACB2}
+.sncr .tg{padding:2px 6px;border-radius:5px;background:rgba(242,137,74,.16);color:#F2A060;font-weight:700}
+.sncr .tg.nw{background:rgba(255,255,255,.08);color:#C9CBD0}
+.sncr .ar{flex:none;align-self:center;opacity:.4}
+.sncfoot{position:sticky;bottom:0;margin:auto -20px 0;padding:12px 20px 16px;background:linear-gradient(transparent,#121316 30%);display:flex;gap:8px}
+.sncb{flex:1;height:46px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:14px;border:0;font:700 14.5px/1 system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.sncb.pr{background:#F2894A;color:#15171B}
+.sncb.sc{background:#24262B;color:#ECEAE4;flex:0 0 auto;padding:0 18px}
+.sncbk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#A9ACB2;font:600 13px/1 system-ui,sans-serif;padding:4px 0;cursor:pointer;align-self:flex-start}
+.sncg{margin:16px 0 2px;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F2894A}
+.sncp2h{margin:10px 40px 2px 0!important;font-size:21px!important}
+.sncrow{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:16px;border:1px solid #2A2D33;background:#15171B;color:#F1EEE8;text-align:left;cursor:pointer;font:inherit;transition:transform .15s}
+.sncrow[hidden]{display:none}
+.sncrow .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(242,137,74,.16);color:#F2894A}
+.sncrow .tx{flex:1;min-width:0}
+.sncrow b{display:block;font:700 14px/1.2 system-ui,sans-serif}
+.sncrow small{display:block;margin-top:3px;font:500 12px/1.3 system-ui,sans-serif;color:#A9ACB2}
+.sncrow .ar{opacity:.5}
+@media (max-width:359px){.sncp{padding:18px 16px 0}.sncfoot{margin:auto -16px 0;padding:12px 16px 14px}.sncp h2{font-size:22px}.sncn b{font-size:21px}.sncr .tm{width:50px}}
+@media (prefers-reduced-motion:reduce){.snc,.sncc,.snctr{transition:none}.sncbar i,.snck i{animation:none}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("sutra-theme")}catch(e){}var r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;var mq=matchMedia("(prefers-color-scheme: dark)");function sync(){var d=r.dataset.theme?r.dataset.theme==="dark":mq.matches;r.classList.toggle("is-dark",d)}sync();mq.addEventListener&&mq.addEventListener("change",sync);window.__thSync=sync})();</script>
 <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
@@ -1216,6 +1273,7 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 <header><div class="logo" aria-label="Sutra">Sutra<i>.</i></div><div class="hdr-r"><button class="qbtn" id="qbtn" aria-label="How Sutra works" title="How Sutra works">?</button><span class="vt" id="vt"><span class="date" id="date">Today</span><span class="upd" id="upd"></span></span><button class="thm" id="thm" aria-label="Switch to dark mode" title="Dark / light mode"><svg class="thm-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask id="thmk"><rect width="24" height="24" fill="#fff"/><circle class="thm-mk" cx="18.5" cy="6.5" r="7.4" fill="#000"/></mask><circle class="thm-core" cx="12" cy="12" r="8.6" fill="currentColor" mask="url(#thmk)"/><g class="thm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g></svg><span class="thm-pill" aria-hidden="true"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><span class="thm-knob"><i class="cr c1"></i><i class="cr c2"></i></span></span></button></div></header>
 
 <section class="view" id="v-overview" hidden>
+<button class="sncrow" id="sncrow" hidden></button>
 <section class="sm" id="sm" aria-labelledby="smk">
 <div class="k"><span id="smk">NEWS SENTIMETER</span><i id="smt"></i></div>
 <svg class="gauge" viewBox="0 0 300 178" aria-hidden="true">
@@ -1298,7 +1356,7 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 <h2 class="sm2">Today, the stories, and the bigger picture.</h2>
 <div>
 <div class="wtab"><span class="wic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 15a8 8 0 0 1 16 0"/><path d="M11 15l4-5"/><circle cx="11" cy="15" r="1.8" fill="currentColor" stroke="none"/></svg></span><div><b>Overview</b><span>The Sentimeter shows the overall tone of the news, and the sectors in the news list only their material stocks. Covers the last 2 days.</span><span class="wtone"><i style="background:var(--upbg);color:var(--up)">▲ Upbeat</i><i style="background:var(--mxbg);color:var(--mx)">◆ Balanced</i><i style="background:var(--dnbg);color:var(--dn)">▼ Downbeat</i></span></div></div>
-<div class="wtab"><span class="wic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8.5" stroke-dasharray="4 2.6"/><circle cx="11" cy="11" r="4" fill="currentColor" stroke="none"/></svg></span><div><b>Stories</b><span>Today's cards, newest first. They start fresh at midnight. Tap <em>Follow</em> on any stock or sector, then switch Stories from <em>All</em> to <em>Mine</em> to see only their news. The filter button beside them shows only stories that <em>Hit a stock</em>, or <em>Official only</em> ones from filings and government records. Your choices stay on this phone.</span></div></div>
+<div class="wtab"><span class="wic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8.5" stroke-dasharray="4 2.6"/><circle cx="11" cy="11" r="4" fill="currentColor" stroke="none"/></svg></span><div><b>Stories</b><span>Today's cards, newest first. They start fresh at midnight. Nothing is added after the market closes at 3:30 PM: each weekday morning a pop-up shows <em>What happened since 3:30 PM</em>, everything from the evening and night in one list. Reopen it from the top of Overview. Tap <em>Follow</em> on any stock or sector, then switch Stories from <em>All</em> to <em>Mine</em> to see only their news. The filter button beside them shows only stories that <em>Hit a stock</em>, or <em>Official only</em> ones from filings and government records. Your choices stay on this phone.</span></div></div>
 <div class="wtab"><span class="wic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L8.5 10L13 13.5L19 5"/><circle cx="3" cy="17" r="1.6" fill="currentColor"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><circle cx="13" cy="13.5" r="1.6" fill="currentColor"/><circle cx="19" cy="5" r="1.6" fill="currentColor"/></svg></span><div><b>Patterns</b><span><em>Short term</em> shows what is moving now. <em>Medium term</em> shows what has been building. <em>Long term</em> shows where things are heading, with their vision and phases. Every trend runs from the big picture down to the stocks it reaches, and government-led trends carry a Government badge. Story cards say which trend they are <em>Part of</em>. Trend cards also show the <em>Next to watch</em> official date and whether share prices agree with the news.</span></div></div>
 </div>
 <p class="wnote">Next: how to read Patterns, step by step.</p>
@@ -1306,6 +1364,9 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 <div class="wfoot"><button class="wbtn wback" id="wback" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
 <div class="wdots" id="wdots"><span class="wind" id="wind"></span><button class="on" aria-label="Screen 1"></button><button aria-label="Screen 2"></button><button aria-label="Screen 3"></button><button aria-label="Screen 4"></button></div>
 <button class="wbtn wnext" id="wnext"><span>Next</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div></div></div>
+<div class="snc" id="snc" hidden><div class="sncc" role="dialog" aria-modal="true" aria-labelledby="snch" tabindex="-1">
+<div class="snctr" id="snctr"><section class="sncp" id="sncp1"></section><section class="sncp" id="sncp2" aria-hidden="true"></section></div>
+</div></div>
 <div class="dds" id="dds" hidden><div class="ddc" role="dialog" aria-modal="true" aria-labelledby="ddh" tabindex="-1">
 <button class="ddx" id="ddx" aria-label="Close">✕</button>
 <svg class="ddart" viewBox="0 0 140 116" aria-hidden="true"><circle class="rg" cx="70" cy="84" r="30"/><circle class="rg" cx="70" cy="84" r="30"/><circle class="rg" cx="70" cy="84" r="30"/><path class="th" d="M70 4 C 58 26, 82 44, 70 62 S 70 78, 70 84"/><circle class="dt" cx="70" cy="84" r="6"/></svg>
@@ -1355,7 +1416,7 @@ const safeU=u=>/^https:\/\/[^\s"'<>`]+$/i.test(String(u||''))?esc(u):'#';
 const art=(s,w,h,sw)=>`<svg width="${w}" height="${h}" viewBox="0 0 300 160" fill="none" stroke="${s.t.line}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.art}</svg>`;
 const LK={up:['▲','var(--up)','var(--upbg)','Tailwind.'],down:['▼','var(--dn)','var(--dnbg)','Headwind.'],mix:['◆','var(--mx)','var(--mxbg)','Crosswind.']};
 const mark=d=>d==='up'?'▲ ':d==='down'?'▼ ':'◆ ';
-const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-18T15:29:00+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
+const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-18T18:57:50+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),PD=s=>(s.published||s.added).slice(0,10);
  
 const O=RAW.filter(s=>PD(s)<=TODAY).map(s=>({...s,i:-1,t:s.theme}));
@@ -2249,6 +2310,67 @@ function showStory(i,dir){
     addEventListener('resize',fitNow);if(document.fonts){document.fonts.addEventListener('loadingdone',fitNow);document.fonts.ready.then(fitNow)}
     
 function openStory(i){if(i===cur&&$('slot').firstElementChild){setTab('stories',true);return}cur=i;$('slot').innerHTML='';setTab('stories',true)}
+
+ 
+const SNC_SAMPLE=/*SNC_SAMPLE*/false,SNC_AT=/*SNC_AT*/'';
+(function(){const P=$('snc');if(!P)return;
+ const nowT=()=>SNC_AT?Date.parse(SNC_AT):Date.now();
+ const wd=d=>new Date(d+'T12:00:00Z').getUTCDay(),DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const tw=wd(TODAY);if(tw===0||tw===6)return;
+ let pd=TODAY;do{pd=new Date(Date.parse(pd+'T12:00:00Z')-864e5).toISOString().slice(0,10)}while(wd(pd)===0||wd(pd)===6);
+ const A=Date.parse(pd+'T15:30:00+05:30'),B=Date.parse(TODAY+'T09:15:00+05:30');
+ const tOf=s=>Date.parse(s.published||s.added);
+ const L=S.filter(s=>{const x=tOf(s);return x>=A&&x<B}).sort((a,b)=>tOf(a)-tOf(b));
+ if(!L.length)return;
+ const yday=Date.parse(TODAY+'T12:00:00Z')-Date.parse(pd+'T12:00:00Z')===864e5;
+ const when=yday?'yesterday':DN[wd(pd)];
+ const TITLE='What happened since 3:30 PM '+when;
+ const hm=x=>new Date(x).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?([ap])\.?m\.?/i,(m,a)=>' '+a.toUpperCase()+'M');
+ const dd=x=>new Date(x).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short'});
+ const isFil=s=>!!(s.filing||/filing \(official\)$/.test(s.source||''));
+ const isGov=s=>!isFil(s)&&/\(official\)$/.test(s.source||'');
+ const nF=L.filter(isFil).length,nG=L.filter(isGov).length,nN=L.length-nF-nG;
+ /* news tone of each card, from its own stocks and sectors (same Upbeat / Balanced / Downbeat words as Overview) */
+ const dOf=s=>dirOf([...(s.stocks||[]).map(k=>[k.name,k.dir]),...(s.sectors||[]).map(k=>[k.name,k.d])])||'mix';
+ const T={up:0,mix:0,down:0};L.forEach(s=>T[dOf(s)]++);
+ const tone=T.up>T.down+T.mix/2?'Upbeat':T.down>T.up+T.mix/2?'Downbeat':'Balanced';
+ const SC={};L.forEach(s=>(s.sectors||[]).forEach(k=>{const o=SC[k.name]||(SC[k.name]={n:0,v:0});o.n++;o.v+=k.d==='up'?1:k.d==='down'?-1:0}));
+ const top=Object.entries(SC).sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0])).slice(0,5);
+ const big=[...L].map(s=>[s,(s.stocks||[]).filter(k=>k.mat).length*2+(isFil(s)||isGov(s)?1:0)+(s.sectors||[]).length*.5]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const mk=d=>d==='up'?'<span class="sU">▲</span>':d==='down'?'<span class="sD">▼</span>':'<span class="sM">◆</span>';
+ const tag=s=>isFil(s)?'<span class="tg">Filing</span>':isGov(s)?'<span class="tg">Official</span>':'<span class="tg nw">News</span>';
+ const src=s=>esc((s.source||'').replace(/\s*\(official\)$/,'').replace(/\s+filing$/,''));
+ const row=s=>`<button class="sncr" data-sid="${esc(s.id)}"><span class="tm">${dd(tOf(s))}<br>${hm(tOf(s))}</span><span class="tx"><b>${mk(dOf(s))} ${esc(s.title)}</b><small>${tag(s)}<span>${src(s)}</span>${(s.sectors||[]).slice(0,2).map(k=>'<span>'+mk(k.d)+' '+esc(k.name)+'</span>').join('')}</small></span><svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+ const X='<button class="sncx" data-snc="x" aria-label="Close">✕</button>';
+ const span=dd(A)+' 3:30 PM to '+dd(B)+' 9:15 AM, while the market was closed';
+ const tot=L.length,pc=n=>(n/tot*100).toFixed(1)+'%';
+ $('sncp1').innerHTML=X+`<div class="snck"><i></i>While the market was closed</div><h2 id="snch">${TITLE}</h2><p class="sncw">${span}. <b style="color:#ECEAE4">${tot} update${tot>1?'s':''}</b>.</p>
+  <div class="sncn"><div><b data-cu="${nF}">0</b><span>Company filings</span></div><div><b data-cu="${nG}">0</b><span>Government</span></div><div><b data-cu="${nN}">0</b><span>News reports</span></div></div>
+  <div class="snch3">News tone overnight</div><div class="snct"><p>The news reads <b class="${tone==='Upbeat'?'sU':tone==='Downbeat'?'sD':'sM'}">${tone}</b>. ${T.up} good for business, ${T.mix} mixed, ${T.down} bad.</p><div class="sncbar">${T.up?`<i style="width:${pc(T.up)};background:#2DBE6C"></i>`:''}${T.mix?`<i style="width:${pc(T.mix)};background:#E8B500;animation-delay:.1s"></i>`:''}${T.down?`<i style="width:${pc(T.down)};background:#E5484D;animation-delay:.2s"></i>`:''}</div><div class="sncleg"><span>▲ Upbeat</span><span>◆ Mixed</span><span>▼ Downbeat</span></div></div>
+  ${top.length?`<div class="snch3">Sectors most in the news</div><div class="sncsec">${top.map(([n,o])=>`<span>${mk(o.v>0?'up':o.v<0?'down':'mix')} ${esc(n)}</span>`).join('')}</div>`:''}
+  <div class="snch3">The big ones</div>${big.map(row).join('')}
+  <div class="sncfoot"><button class="sncb sc" data-snc="x">Later</button><button class="sncb pr" data-snc="list">See all ${tot}</button></div>`;
+ const grp=x=>{const h=+new Date(x).toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}),day=new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+   if(day===TODAY&&h>=6)return 'This morning';if(day===pd&&h<21)return yday?'Yesterday evening':DN[wd(pd)]+' evening';return yday?'Overnight':'Since then, up to this morning'};
+ let g='',h2='';L.forEach(s=>{const k=grp(tOf(s));if(k!==g){g=k;h2+=`<div class="sncg">${k}</div>`}h2+=row(s)});
+ $('sncp2').innerHTML=X+`<button class="sncbk" data-snc="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Summary</button><h2 class="sncp2h">Since 3:30 PM ${when}</h2><p class="sncw">All ${tot}, oldest first. Tap one to read it.</p>${h2}<div class="sncfoot"><button class="sncb pr" data-snc="read">Read them as stories</button></div>`;
+ const R=$('sncrow');R.innerHTML=`<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="tx"><b>Since 3:30 PM ${when}</b><small>${tot} update${tot>1?'s':''} while the market was closed · news reads ${tone}</small></span><svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;R.hidden=false;
+ const TR=$('snctr');let last=null;
+ const page=n=>{TR.classList.toggle('snc2',n===2);$('sncp1').setAttribute('aria-hidden',n===2);$('sncp2').setAttribute('aria-hidden',n!==2);$('sncp1').inert=n===2;$('sncp2').inert=n!==2;(n===2?$('sncp2'):$('sncp1')).scrollTop=0};
+ const countUp=()=>P.querySelectorAll('[data-cu]').forEach(b=>{const n=+b.dataset.cu;if(RM.matches||!n){b.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ function open(n){last=document.activeElement;page(n||1);P.hidden=false;void P.offsetWidth;P.classList.add('open');countUp();P.querySelector('.sncc').focus({preventScroll:true});try{localStorage.setItem('sutra-since',TODAY)}catch(e){}}
+ function close(cb){P.classList.remove('open');setTimeout(()=>{P.hidden=true;if(cb)cb();else if(last&&last.focus)last.focus()},RM.matches?0:260)}
+ P.addEventListener('click',e=>{if(e.target===P){close();return}const r=e.target.closest('.sncr');if(r){const i=IDX[r.dataset.sid];close(()=>{if(i!=null)openStory(i)});return}
+   const a=e.target.closest('[data-snc]');if(!a)return;const k=a.dataset.snc;
+   if(k==='x')close();else if(k==='list')page(2);else if(k==='back')page(1);else if(k==='read'){const i=IDX[L[0].id];close(()=>{if(i!=null)openStory(i)})}});
+ addEventListener('keydown',e=>{if(P.hidden)return;if(e.key==='Escape'){e.stopImmediatePropagation();close()}},true);
+ R.addEventListener('click',()=>open(1));
+ window.__snc=()=>({n:L.length,f:nF,g:nG,news:nN,tone,from:new Date(A).toISOString(),to:new Date(B).toISOString(),ids:L.map(s=>s.id)});
+ /* show rule: once per weekday, on the first open before 3:30 PM IST (the sample opens it on every load) */
+ let seenT='';try{seenT=localStorage.getItem('sutra-since')||''}catch(e){}
+ const before330=nowT()<Date.parse(TODAY+'T15:30:00+05:30');
+ if(SNC_SAMPLE||(seenT!==TODAY&&before330))setTimeout(()=>open(1),SNC_SAMPLE?600:900);
+})();
 function nudge(dx){const sl=$('slot').lastElementChild;if(!sl)return;sl.style.transform=`translateX(${dx}px)`;setTimeout(()=>{sl.style.transform=''},160)}
 let folHop=false;
 const onEmpty=()=>{const l=$('slot').lastElementChild;return !!l&&l.classList.contains('nostory')};
