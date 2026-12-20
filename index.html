@@ -1274,11 +1274,29 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 .slcb b{font-weight:800}.slcb span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slcb:active{transform:scale(.95)}
 .news .slcb{gap:6px;width:auto;min-height:0;height:auto;text-transform:none;letter-spacing:normal;text-align:left;justify-content:flex-start}.news .slcb b{white-space:nowrap;text-transform:none;letter-spacing:normal;font-size:12px}.news .slcb svg{flex:none}
+
+ 
+#sintro{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sintro.gone{display:none}
+#sintro .sw{position:relative;z-index:2;font:400 64px/1 'DM Serif Display',Georgia,serif;letter-spacing:.005em;color:var(--ink);white-space:nowrap;display:flex;align-items:baseline}
+#sintro .sl{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px)}
+#sintro .sd{display:inline-block;width:.17em;height:.17em;margin-left:.05em;border-radius:50%;background:#E0262F;opacity:0;transform:scale(0)}
+#sintro .sc{position:absolute;z-index:3;border-radius:50%;background:#6A0A10;pointer-events:none;opacity:0}
+#sintro .th{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+#sintro .th path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sintro .tk{position:absolute;inset:0;z-index:1;pointer-events:none}
+#sintro .tg{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 12px 8px 9px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:700 13px/1 Figtree,system-ui,sans-serif;white-space:nowrap;opacity:0;box-shadow:0 6px 16px rgba(0,0,0,.10);translate:-50% -50%}
+#sintro .tg svg{width:16px;height:16px;flex:none;color:#E0262F}
+#sintro .tg.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body:has(#sintro:not(.gone)){overflow:hidden}
+.si-app{animation:siApp .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes siApp{from{opacity:.0;transform:scale(.985)}to{opacity:1;transform:none}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("sutra-theme")}catch(e){}var r=document.documentElement;if(t==="light"||t==="dark")r.dataset.theme=t;var mq=matchMedia("(prefers-color-scheme: dark)");function sync(){var d=r.dataset.theme?r.dataset.theme==="dark":mq.matches;r.classList.toggle("is-dark",d)}sync();mq.addEventListener&&mq.addEventListener("change",sync);window.__thSync=sync})();</script>
 <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/favicon-48.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sutra"></head>
 <body>
+<div id="sintro" aria-hidden="true"><div class="sw"><span class="sl">S</span><span class="sl">u</span><span class="sl">t</span><span class="sl">r</span><span class="sl">a</span><span class="sd"></span></div><svg class="th" aria-hidden="true"></svg><div class="sc"></div><div class="tk"><i class="tl" style="top:12%"></i><i class="tl" style="top:36%"></i><i class="tl" style="top:50%"></i><i class="tl" style="top:66%"></i><i class="tl" style="top:90%"></i><span class="tg " style="left:50%;top:30%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3"/></svg>NSE filing</span><span class="tg " style="left:28%;top:40%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3"/></svg>BSE filing</span><span class="tg " style="left:72%;top:42%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 6 8 2l6.5 4z"/><path d="M3.5 7v5.5M6.5 7v5.5M9.5 7v5.5M12.5 7v5.5M1.5 14.5h13"/></svg>RBI policy</span><span class="tg k" style="left:30%;top:62%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 6 8 2l6.5 4z"/><path d="M3.5 7v5.5M6.5 7v5.5M9.5 7v5.5M12.5 7v5.5M1.5 14.5h13"/></svg>PIB release</span><span class="tg " style="left:70%;top:60%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="11" height="11" rx="1"/><path d="M12.5 5.5h2v7a1 1 0 0 1-2 0M4 5.5h6M4 8h6M4 10.5h4"/></svg>Breaking news</span><span class="tg k" style="left:54%;top:72%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3"/></svg>SEBI circular</span><span class="tg k" style="left:26%;top:20%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 6 8 2l6.5 4z"/><path d="M3.5 7v5.5M6.5 7v5.5M9.5 7v5.5M12.5 7v5.5M1.5 14.5h13"/></svg>Ministry update</span><span class="tg " style="left:74%;top:22%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12 6 7.5l3 3L14.5 5M10.5 5h4v4"/></svg>Order win</span><span class="tg " style="left:50%;top:84%"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12 6 7.5l3 3L14.5 5M10.5 5h4v4"/></svg>Results</span></div></div>
 <div class="app">
 <header><div class="logo" aria-label="Sutra">Sutra<i>.</i></div><div class="hdr-r"><button class="qbtn" id="qbtn" aria-label="How Sutra works" title="How Sutra works">?</button><span class="vt" id="vt"><span class="date" id="date">Today</span><span class="upd" id="upd"></span></span><button class="thm" id="thm" aria-label="Switch to dark mode" title="Dark / light mode"><svg class="thm-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask id="thmk"><rect width="24" height="24" fill="#fff"/><circle class="thm-mk" cx="18.5" cy="6.5" r="7.4" fill="#000"/></mask><circle class="thm-core" cx="12" cy="12" r="8.6" fill="currentColor" mask="url(#thmk)"/><g class="thm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g></svg><span class="thm-pill" aria-hidden="true"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><span class="thm-knob"><i class="cr c1"></i><i class="cr c2"></i></span></span></button></div></header>
 
@@ -1344,7 +1362,7 @@ button.flr:after{content:"";position:absolute;right:12px;top:16px;width:7px;heig
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><div><b>Headlines that finally make sense</b><span>Every story in under a minute, with no jargon to wade through.</span></div></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 4a8 8 0 0 1 8 8M4 12a8 8 0 0 1 8-8M12 20a8 8 0 0 1-8-8M20 12a8 8 0 0 1-8 8"/></svg><div><b>See who feels it first</b><span>The sectors and companies each story affects, and which way the news pushes their business.</span></div></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><div><b>Catch the story behind the stories</b><span>Patterns that quietly build across weeks of news.</span></div></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16L12 4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><div><b>Official records first</b><span>NSE and BSE filings and official government data come first: PIB, RBI, SEBI, ministries and regulators (trade rules, fuel, coal, steel, telecom, power, inflation), and foreign governments (US duties, FDA, sanctions). News fills in only where there is no official record.</span></div></li><!-- OFFICIAL FIRST GUIDE -->
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16L12 4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><div><b>Official records first</b><span>NSE and BSE filings and official government data come first: PIB, RBI, SEBI, ministries and regulators (trade rules, fuel, coal, steel, telecom, power, inflation), and foreign governments (US duties, FDA, sanctions). News fills in only where there is no official record.</span></div></li><!-- OFFICIAL FIRST GUIDE --><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20c3-6 1-9 4-11s3 6 6 3"/><path d="M13 12l3-3 2 2 3-5"/></svg><div><b>From a tangle to one clear line</b><span>Each time you open Sutra, tangled threads, filings and news turn into one clear line for a few seconds. That is what Sutra does with the news. Tap anywhere to skip it.</span></div></li><!-- INTRO GUIDE -->
 </ul>
 <p class="wnote wtiny">Sutra explains the news and how it may affect businesses, not where share prices will go. It is not registered with SEBI and gives no advice to buy, sell or hold.</p>
 </section><section class="wpg" aria-label="Screen 2 of 4"><div class="wk">How to read a story</div>
@@ -1429,7 +1447,7 @@ const safeU=u=>/^https:\/\/[^\s"'<>`]+$/i.test(String(u||''))?esc(u):'#';
 const art=(s,w,h,sw)=>`<svg width="${w}" height="${h}" viewBox="0 0 300 160" fill="none" stroke="${s.t.line}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.art}</svg>`;
 const LK={up:['▲','var(--up)','var(--upbg)','Tailwind.'],down:['▼','var(--dn)','var(--dnbg)','Headwind.'],mix:['◆','var(--mx)','var(--mxbg)','Crosswind.']};
 const mark=d=>d==='up'?'▲ ':d==='down'?'▼ ':'◆ ';
-const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-20T10:47:01+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
+const LATEST=RAW.reduce((m,s)=>s.added>m?s.added:m,'');const BUILT='2026-12-20T20:05:09+05:30';/* bug hunt 12 Dec: time of the last hourly refresh, filled by build.py */
 const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),PD=s=>(s.published||s.added).slice(0,10);
  
 const O=RAW.filter(s=>PD(s)<=TODAY).map(s=>({...s,i:-1,t:s.theme}));
@@ -2512,6 +2530,68 @@ if(AUTO_WELCOME&&due)(async()=>{let show=true;try{if(await wait(fbReady(),6000))
  document.addEventListener('pointermove',e=>{if(!document.documentElement.classList.contains('fine'))return;document.querySelectorAll('#hz .tjmp').forEach(b=>{const r=b.getBoundingClientRect(),inn=e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8;
   if(inn){b.style.setProperty('--px',(e.clientX-r.left)+'px');b.style.setProperty('--py',(e.clientY-r.top)+'px');if(!RMq.matches)b.style.translate=`${((e.clientX-r.left)/r.width-.5)*4}px ${((e.clientY-r.top)/r.height-.5)*3}px`}else b.style.translate=''})},{passive:true});
  new MutationObserver(()=>{const l=document.querySelector('#hz .jmpp:not(.jin)');if(!l)return;l.classList.add('jin');const on=l.querySelector('.on');if(on)l.scrollTop=Math.max(0,on.offsetTop-l.clientHeight/2)}).observe(document.getElementById('hz')||document.body,{childList:true,subtree:true});
+})();
+
+ 
+(function(){
+var el=document.getElementById('sintro');if(!el||!el.animate)return el&&el.classList.add('gone');
+var app=[].slice.call(document.body.children).filter(function(n){return n!==el&&n.tagName!=='SCRIPT'&&n.id!=='sibadge'&&n.id!=='sireplay'});
+var run=[],done=false,T;
+function finish(){if(done)return;done=true;clearTimeout(T);run.forEach(function(a){try{a.cancel()}catch(e){}});
+ var f=el.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
+ app.forEach(function(n){var cs=getComputedStyle(n);if(n.hidden||cs.display==='none'||cs.opacity!=='1'||cs.visibility==='hidden')return;n.classList.remove('si-app');void n.offsetWidth;n.classList.add('si-app');n.addEventListener('animationend',function h(e){if(e.target===n){n.classList.remove('si-app');n.removeEventListener('animationend',h)}})});
+ f.onfinish=function(){el.classList.add('gone');document.body.classList.remove('si-on');f.cancel()};}
+function play(){
+ done=false;run=[];el.classList.remove('gone');document.body.classList.add('si-on');
+ var L=el.querySelectorAll('.sl'),d=el.querySelector('.sd'),c=el.querySelector('.sc'),w=el.querySelector('.sw');
+ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(rm){el.querySelector('.th').innerHTML='';[].forEach.call(L,function(s){s.style.cssText='opacity:1;transform:none;filter:none'});d.style.cssText='opacity:1;transform:none';T=setTimeout(finish,700);return}
+ w.style.opacity='';c.style.opacity='0';
+ var E='cubic-bezier(.2,.8,.2,1)',t0=150,st=115;
+ [].forEach.call(L,function(s,i){run.push(s.animate([{opacity:0,transform:'translateY(14px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:480,delay:t0+i*st,easing:E,fill:'forwards'}))});
+  
+ var sv=el.querySelector('.th'),W=innerWidth,H=innerHeight,wr=w.getBoundingClientRect();
+ var mx=Math.max(14,wr.left-18),my=wr.bottom+30,dx=wr.right-6,dy=wr.bottom-14;
+ var cols=['#8E8A84','#B9B2A6','#6F6A64','#A39B8F','#C9867C','#7E7A90'];
+ var ss=[[-30,H-40],[-30,H-150],[40,H+30],[-30,H-260],[150,H+30],[-20,H+20]];
+ var hp='';
+ ss.forEach(function(p,i){var a=(i%2?1:-1),q=60+i*18;
+  var c1x=p[0]+q*1.4,c1y=p[1]-q*2.2*(.6+a*.25),c2x=mx-q*.8,c2y=my+q*a*1.1;
+  var lx=(p[0]+mx)/2+a*q*.6,ly=(p[1]+my)/2+a*q*.5;
+  hp+='<path class="tr" d="M'+p[0]+' '+p[1]+' C'+c1x+' '+c1y+' '+(lx-a*q)+' '+(ly+q*.9)+' '+lx+' '+ly+' S'+c2x+' '+c2y+' '+mx+' '+my+'" stroke="'+cols[i]+'" stroke-width="1.6" opacity=".75"/>'});
+ var n=6,pts=[[mx,my]];for(var k=1;k<n;k++){var f=k/n;pts.push([mx+(dx-mx)*f,my+(dy-my)*f+(k%2?9:-6)])}pts.push([dx,dy]);
+ hp+='<path class="tu" d="M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+'" stroke="#E0262F" stroke-width="2.6"/>';
+ sv.innerHTML=hp;
+ [].forEach.call(sv.querySelectorAll('path'),function(p,i){var l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;
+  var up=p.classList.contains('tu');
+  run.push(p.animate([{strokeDashoffset:l},{strokeDashoffset:0}],{duration:up?520:1050,delay:up?1180:60+i*45,easing:up?'cubic-bezier(.4,0,.2,1)':'cubic-bezier(.3,.1,.3,1)',fill:'forwards'}));
+  if(!up)run.push(p.animate([{opacity:.75},{opacity:.25}],{duration:400,delay:1250,fill:'forwards'}))});
+ var tD=1680;
+ run.push(d.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.25)',offset:.6},{opacity:1,transform:'scale(1)'}],{duration:360,delay:tD,easing:'ease-out',fill:'forwards'}));
+ var tg=el.querySelectorAll('.tg'),tR=tD+320,n=tg.length;
+ [].forEach.call(tg,function(e,i){var left=parseFloat(e.style.left)<50,dx=left?-140:140;
+  run.push(e.animate([{opacity:0,transform:'translateX('+dx+'px) rotate('+(left?-200:200)+'deg) scale(.6)'},{opacity:1,transform:'translateX('+(-dx*.04)+'px) rotate('+(left?6:-6)+'deg) scale(1.03)',offset:.75},{opacity:1,transform:'none'}],{duration:620,delay:tR+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}))});
+ var tG=tR+n*70+350;
+ T=setTimeout(function(){
+  var tK=0;
+  run.push(d.animate([{background:'#E0262F'},{background:'#6A0A10'}],{duration:600,delay:tK,easing:'ease-in-out',fill:'forwards'}));
+  T=setTimeout(expand,tK+640);
+ },tG);
+ function expand(){
+  var r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,s=r.width;
+  var R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
+  c.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(cx-s/2)+'px;top:'+(cy-s/2)+'px;opacity:1';
+  d.style.visibility='hidden';
+  var g=c.animate([{transform:'scale(1)'},{transform:'scale('+(2*R/s+0.5)+')'}],{duration:650,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});run.push(g);
+  run.push(w.animate([{opacity:1},{opacity:0}],{duration:300,delay:150,fill:'forwards'}));
+  g.onfinish=function(){finish()};
+ }
+ }
+function reset(){run.forEach(function(a){try{a.cancel()}catch(e){}});var d=el.querySelector('.sd');d.style.cssText='';el.querySelector('.sc').style.cssText='';[].forEach.call(el.querySelectorAll('.sl'),function(s){s.style.cssText=''})}
+el.addEventListener('click',finish);
+var rb=document.getElementById('sireplay');if(rb)rb.addEventListener('click',function(e){e.stopPropagation();reset();play()});
+var go=function(){document.fonts&&document.fonts.load?Promise.race([document.fonts.load("64px 'DM Serif Display'"),new Promise(function(r){setTimeout(r,600)})]).then(play):play()};
+go();
 })();
 </script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></body>
