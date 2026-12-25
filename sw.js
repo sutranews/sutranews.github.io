@@ -1,6 +1,6 @@
 // Sutra offline helper. Always tries the network first so hourly news shows up straight away;
 // falls back to the last saved copy, then to a small offline page.
-const C='sutra-202612250754';
+const C='sutra-202612250823';
 const B=new URL(self.registration.scope).pathname; // works at / and at /sutra-app/
 const SHELL=[B,B+'offline.html',B+'manifest.webmanifest',B+'icons/icon-192.png',B+'icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
